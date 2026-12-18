@@ -5,93 +5,117 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PVL Presentations · Port Virtual Lab</title>
 <meta name="description" content="Official Port Virtual Lab presentations by Escola Europea – Intermodal Transport.">
-<link rel="icon" href="assets/pvl-logo.webp">
+<link rel="icon" href="assets/pvl-one.svg">
+<!-- Sora (headings) + Inter (text), as set in the PVL Style Guide v1.1, page 04 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* PVL brand tokens — same as the presentations */
+/* PVL.ONE palette — PVL Style Guide v1.1, page 03 */
 :root{
-  --navy:#0b2d63; --blue:#164194; --cyan:#009fe3; --amber:#f9b233; --coral:#e84e1b;
-  --bg:#f5f8fb; --line:#dfe7ef; --muted:#65758a; --ink:#10233d; --white:#fff;
-  --r:22px; --shadow:0 18px 50px -18px rgba(11,45,99,.35); --shadow-s:0 6px 20px -8px rgba(11,45,99,.25);
+  --navy:#0b2d63; --ink:#10233d; --blue:#164194; --muted:#65758a; --cyan:#009fe3;
+  --line:#dfe7ef; --amber:#f9b233; --panel:#f5f8fb; --coral:#e84e1b; --white:#fff;
+  --cyan-light:#7fd4f5;
+  --g-main:linear-gradient(135deg,#164194,#009fe3);
+  --g-deep:linear-gradient(145deg,#0b2d63,#164194);
+  --g-air:linear-gradient(135deg,#007eb6,#009fe3);
+  --g-sun:linear-gradient(135deg,#d66f14,#f9b233);
+  --r-s:12px; --r-m:20px; --r-l:28px;
+  --shadow:0 18px 44px -20px rgba(22,65,148,.38); --shadow-s:0 6px 18px -10px rgba(22,65,148,.28);
   --ease:cubic-bezier(.2,.8,.2,1);
+  --head:Sora,Inter,system-ui,sans-serif;
 }
-/* No Google Fonts (GDPR): Inter if installed, system font otherwise.
-   To self-host Inter, add the .woff2 files in assets/fonts and an @font-face here. */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--panel);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 
-/* header */
-.hero{position:relative;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 55%,#1d5fb8 100%);color:#fff;overflow:hidden;padding-bottom:110px}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(0,159,227,.35),transparent 45%),radial-gradient(circle at 10% 110%,rgba(249,178,51,.18),transparent 40%);pointer-events:none}
+/* hero — deep gradient, on-navy logo */
+.hero{position:relative;background:var(--g-deep);color:#fff;overflow:hidden;padding-bottom:110px}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;border-radius:50%;background:rgba(0,159,227,.16);pointer-events:none}
 .bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+/* screen lockup: PVL logo · BY ESCOLA EUROPEA (page 02) */
 .brand{display:flex;align-items:center;gap:16px;text-decoration:none}
-.brand .pvl{height:38px;width:auto;filter:brightness(0) invert(1)}
-.brand .sep{width:1px;height:30px;background:rgba(255,255,255,.35)}
-.brand .esc{height:46px;width:auto;background:#fff;border-radius:10px;padding:4px}
+.brand img{height:44px;width:auto}
+.brand .sep{width:1px;height:28px;background:rgba(255,255,255,.3)}
+.brand .by{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b9c7da;white-space:nowrap}
 .links{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;line-height:1;padding:12px 18px;border-radius:999px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s,color .25s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;line-height:1;padding:12px 18px;border-radius:var(--r-s);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s;white-space:nowrap}
 .btn svg{width:16px;height:16px;flex:none}
-.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
-.btn-ghost:hover{background:rgba(255,255,255,.2)}
-.btn-primary{background:var(--coral);color:#fff;box-shadow:0 10px 24px -10px var(--coral)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-primary{background:var(--g-main);color:#fff;box-shadow:0 10px 22px -12px #164194}
+.btn-primary:hover,.btn-line:hover{transform:translateY(-2px)}
 .btn-line{background:#fff;color:var(--blue);border:1px solid var(--line)}
 .btn-line:hover{border-color:var(--blue)}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 
-.intro{position:relative;z-index:2;padding:60px 0 0;max-width:780px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
-.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-h1{font-size:clamp(36px,5.4vw,64px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 18px;font-weight:800}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro p{font-size:18px;color:rgba(255,255,255,.82);max-width:620px}
+.intro{position:relative;z-index:2;padding:56px 0 0;max-width:780px}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan-light)}
+h1{font-family:var(--head);font-size:clamp(36px,5.2vw,60px);line-height:1.06;letter-spacing:-.03em;margin:16px 0 18px;font-weight:700}
+h1 em{font-style:normal;color:var(--cyan-light)}
+.intro p{font-size:18px;color:rgba(255,255,255,.85);max-width:620px}
 
 /* toolbar */
 main{position:relative;z-index:3;margin-top:-64px;padding-bottom:80px}
-.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow-s);margin-bottom:28px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:14px;box-shadow:var(--shadow-s);margin-bottom:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:10px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:10px 14px;border-radius:var(--r-s);cursor:pointer;transition:.2s}
 .chip:hover{border-color:var(--blue)}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.search{flex:1 1 220px;max-width:320px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg)}
+.search{flex:1 1 220px;max-width:320px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--r-s);padding:0 14px;background:var(--panel)}
 .search svg{width:16px;height:16px;color:var(--muted)}
 .search input{border:0;background:transparent;font-family:inherit;font-weight:500;font-size:14px;line-height:1;padding:11px 0;width:100%;outline:none;color:var(--ink)}
 
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
-.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s);transition:transform .35s var(--ease),box-shadow .35s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--navy);display:grid;place-items:center}
+.section-h{display:flex;align-items:baseline;gap:12px;margin:8px 0 16px}
+.section-h .eyebrow{color:var(--blue)}
+.section-h h2{font-family:var(--head);font-size:24px;letter-spacing:-.02em;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin-bottom:44px}
+
+/* cards — white card, radius 20 (page 05) */
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow-s);transition:transform .35s var(--ease),box-shadow .35s}
+.card.live:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--g-deep);display:grid;place-items:center}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.card:hover .thumb img{transform:scale(1.04)}
-.thumb .ic{width:64px;height:64px;color:rgba(255,255,255,.9)}
-.thumb .ic svg{width:100%;height:100%}
-.status{position:absolute;top:14px;left:14px;font-family:inherit;font-weight:700;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.card.live:hover .thumb img{transform:scale(1.04)}
+.thumb::after{content:"";position:absolute;width:180px;height:180px;right:-50px;bottom:-70px;border-radius:50%;background:rgba(255,255,255,.1)}
+.thumb.has-img::after{display:none}
+.code{position:relative;z-index:1;display:grid;place-items:center;width:84px;height:84px;border-radius:var(--r-s);background:rgba(255,255,255,.16);color:#fff}
+.code svg{width:42px;height:42px}
+/* status badges, always with words (page 05) */
+.status{position:absolute;z-index:2;top:14px;left:14px;font-weight:700;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:var(--r-s)}
 .status.live{background:#e6f7ee;color:#0f7a43}
 .status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#18a058;margin-right:6px;vertical-align:1px}
-.status.soon{background:rgba(255,255,255,.92);color:var(--navy)}
-.langs{position:absolute;top:14px;right:14px;display:flex;gap:4px}
-.langs span{font-family:inherit;font-weight:700;font-size:11px;line-height:1;background:rgba(11,45,99,.75);color:#fff;padding:6px 8px;border-radius:6px}
-.body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;flex:1}
-.aud{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
-.card h3{font-size:21px;line-height:1.2;letter-spacing:-.01em;color:var(--navy)}
+.status.soon{background:#fff;color:var(--navy)}
+.langs{position:absolute;z-index:2;top:14px;right:14px;font-weight:700;font-size:11px;line-height:1;letter-spacing:.06em;background:rgba(11,45,99,.8);color:#fff;padding:7px 9px;border-radius:var(--r-s)}
+.body{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;flex:1}
+.aud{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.card h3{font-family:var(--head);font-size:20px;line-height:1.22;letter-spacing:-.02em;color:var(--navy)}
 .card p{font-size:15px;color:var(--muted)}
-.meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.meta{font-size:12.5px;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
 .card .btn{padding:11px 15px;font-size:13px}
-.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.soon-note{margin-top:auto;padding-top:12px;font-size:13px;font-weight:600;color:var(--muted)}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;transition:.3s var(--ease);pointer-events:none;z-index:50}
+/* not available yet: shown, but faded */
+.card.soon{opacity:.5;filter:grayscale(.55);box-shadow:none;cursor:default}
+.card.soon:hover{opacity:.62}
+
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:var(--r-s);opacity:0;transition:.3s var(--ease);pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-footer{border-top:1px solid var(--line);background:#fff}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px;font-size:14px;color:var(--muted)}
-footer a{color:var(--blue);font-weight:600;text-decoration:none}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:13.5px}
+.foot-top{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding:26px 0}
+.foot-top a{color:var(--blue);font-weight:600;text-decoration:none}
+.powered{display:flex;align-items:center;gap:10px}
+.powered img{height:34px;width:auto}
+.legal{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12px;line-height:1.6}
+.legal p+p{margin-top:6px}
 
 @media (max-width:640px){
   .bar{flex-wrap:wrap}.links .lbl{display:none}
+  .brand .sep,.brand .by{display:none}
   .grid{grid-template-columns:1fr}
   .search{max-width:none}
 }
@@ -103,13 +127,13 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
 <header class="hero">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="./" aria-label="PVL Presentations">
-        <img class="pvl" src="assets/pvl-logo.webp" alt="Port Virtual Lab">
+      <a class="brand" href="./" aria-label="PVL Presentations, by Escola Europea">
+        <img src="assets/pvl-one-white.svg" alt="Port Virtual Lab">
         <i class="sep"></i>
-        <img class="esc" src="assets/escola-europea-logo.webp" alt="Escola Europea – Intermodal Transport">
+        <span class="by">By Escola Europea</span>
       </a>
       <nav class="links">
-        <a class="btn btn-ghost" href="https://www.pvl.one" target="_blank" rel="noopener">pvl.one ↗</a>
+        <a class="btn btn-ghost" href="https://www.pvl.one" target="_blank" rel="noopener">www.pvl.one ↗</a>
         <a class="btn btn-ghost" href="https://playforwarding.clickandcargo.com/ClickAndCargo/app/index.xhtml" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><span class="lbl">Click &amp; Cargo ↗</span>
         </a>
@@ -131,14 +155,20 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
       <input id="q" type="search" placeholder="Search presentations…" aria-label="Search presentations">
     </label>
   </div>
-  <div class="grid" id="grid"></div>
+  <div id="out"></div>
   <p class="empty" id="empty">No presentations match your search.</p>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© Escola Europea – Intermodal Transport · Port Virtual Lab</span>
-    <span><a href="mailto:info@escolaeuropea.eu">info@escolaeuropea.eu</a> · <a href="https://www.pvl.one" target="_blank" rel="noopener">www.pvl.one</a></span>
+    <div class="foot-top">
+      <a href="https://www.pvl.one" target="_blank" rel="noopener">www.pvl.one</a>
+      <span class="powered">Powered by <img src="assets/escola-europea-logo.webp" alt="Escola Europea – Intermodal Transport"></span>
+    </div>
+    <div class="legal">
+      <p><strong>Copyright.</strong> All rights reserved. Unauthorised use, reproduction, or distribution of this content is prohibited and may result in legal action. The Port Virtual Lab® name and mark, and all other associated trademarks and logotypes, including but not limited to SDG Lines®, SDG Airlines®, MEDtrade® and Playforwarding®, are owned by The Escola Europea de Short Sea Shipping AEIE.</p>
+      <p><strong>Licence.</strong> This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. Port Virtual Lab is developed by Escola Europea – Intermodal Transport.</p>
+    </div>
   </div>
 </footer>
 
@@ -148,78 +178,77 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
 /* =====================================================================
    PRESENTATIONS — edit this list to add or update presentations.
    Each presentation lives in its own folder: /<folder>/index.html
-   status: "live" (published) or "soon" (shown as coming soon)
+   status: "live" (published) or "soon" (shown faded, "Coming soon")
    audience: used by the filter chips
+   bg: one of the style-guide gradients: main, deep, air, sun
+   To publish one: put its index.html in the folder and set status "live".
    ===================================================================== */
 const PRESENTATIONS = [
   {
     folder: "commercial",
-    title: "Commercial presentation 2026",
+    title: "Commercial presentation 2027",
     audience: "Institutions & partners",
     description: "What PVL is, how it works, training packages and the interactive proposal builder.",
     langs: ["EN"],
     status: "live",
     updated: "Dec 2026",
-    thumb: "assets/thumb-commercial.webp"
+    thumb: "assets/thumb-commercial.png"
   },
-  {
-    folder: "training-of-trainers",
-    title: "Training of Trainers 2027",
-    audience: "Educators",
-    description: "Programme, upcoming editions and how teachers get certified to run PVL with their students.",
-    langs: ["EN", "ES"],
-    status: "soon",
-    icon: "teach",
-    color: "linear-gradient(140deg,#009fe3,#164194)"
-  },
-  {
-    folder: "port-virtual-game",
-    title: "Port Virtual Game",
-    audience: "Schools & VET centres",
-    description: "The game-based entry to PVL: format, missions and how a pilot session runs.",
-    langs: ["ES", "CA"],
-    status: "soon",
-    icon: "game",
-    color: "linear-gradient(140deg,#f9b233,#e84e1b)"
-  },
-  {
-    folder: "chiron",
-    title: "CHIRON educators network",
-    audience: "Educators",
-    description: "The community of PVL teachers: Knowledge Hub, shared tools and how to join.",
-    langs: ["EN"],
-    status: "soon",
-    icon: "network",
-    color: "linear-gradient(140deg,#0b2d63,#009fe3)"
-  },
-  {
-    folder: "click-and-cargo",
-    title: "Click & Cargo ERP walkthrough",
-    audience: "Students & trainers",
+  { folder: "open-lab", title: "Open Lab", audience: "Institutions & partners",
+    description: "A year of simulation for your logistics students: the annual PVL licence for institutions.",
+    langs: ["EN"], status: "soon", icon: "lab", bg: "main" },
+  { folder: "immersion-course", title: "Immersion Course", audience: "Institutions & partners",
+    description: "The 9-day programme: students run a full port community from the first quotation to delivery.",
+    langs: ["EN"], status: "soon", icon: "ship", bg: "deep" },
+  { folder: "flash", title: "Flash", audience: "Institutions & partners",
+    description: "The 3-hour event: a first hands-on taste of PVL, online or hybrid.",
+    langs: ["EN"], status: "soon", icon: "bolt", bg: "sun" },
+  { folder: "training-of-trainers", title: "Training of Trainers 2027", audience: "Educators",
+    description: "Programme, upcoming editions and how teachers get ready to run PVL with their students.",
+    langs: ["EN", "ES"], status: "soon", icon: "teach", bg: "air" },
+  { folder: "chiron", title: "CHIRON Programme", audience: "Educators",
+    description: "The train-the-trainer programme and community of PVL educators, and how to join.",
+    langs: ["EN"], status: "soon", icon: "network", bg: "deep" },
+  { folder: "pvl-in-practice", title: "PVL in Practice", audience: "Educators",
+    description: "Webinar series for teachers: your first PVL case, from client brief to accepted offer.",
+    langs: ["EN"], status: "soon", icon: "case", bg: "main" },
+  { folder: "modules", title: "The nine PVL modules", audience: "Students & trainers",
+    description: "Maritime, Airfreight, Railway, Haulier, Inland Navigation, Customs, Insurance, Negotiation and BOMB Dashboard.",
+    langs: ["EN"], status: "soon", icon: "grid", bg: "air" },
+  { folder: "click-and-cargo", title: "Click & Cargo ERP walkthrough", audience: "Students & trainers",
     description: "Step-by-step tour of the freight forwarder ERP used inside the PVL simulation.",
-    langs: ["EN", "ES"],
-    status: "soon",
-    icon: "box",
-    color: "linear-gradient(140deg,#164194,#0b2d63)"
-  },
-  {
-    folder: "brand-guidelines",
-    title: "PVL brand guidelines",
-    audience: "Internal",
-    description: "Logos, colours, typography and how to use the PVL and Escola Europea brands together.",
-    langs: ["EN"],
-    status: "soon",
-    icon: "brand",
-    color: "linear-gradient(140deg,#e84e1b,#a8330c)"
-  }
+    langs: ["EN", "ES"], status: "soon", icon: "box", bg: "deep" },
+  { folder: "port-virtual-game", title: "Port Virtual Game", audience: "Schools & VET centres",
+    description: "The game-based entry to PVL: format, missions and how a pilot session runs.",
+    langs: ["ES", "CA"], status: "soon", icon: "game", bg: "sun" },
+  { folder: "port-virtual-world", title: "Port Virtual World", audience: "PVL ecosystem",
+    description: "A collaborative virtual hub where logistics, transport and trade actors connect.",
+    langs: ["EN"], status: "soon", icon: "globe", bg: "main" },
+  { folder: "hermes-lab", title: "HERMES Lab", audience: "PVL ecosystem",
+    description: "Research department: evidence-based methodologies and labour market analysis for logistics education.",
+    langs: ["EN"], status: "soon", icon: "lab", bg: "air" },
+  { folder: "trade-bank", title: "Trade Bank", audience: "PVL ecosystem",
+    description: "A virtual banking entity integrated into international trade operations.",
+    langs: ["EN"], status: "soon", icon: "bank", bg: "deep" },
+  { folder: "style-guide", title: "PVL style guide", audience: "Internal",
+    description: "Logo and lockups, colour, typography and templates for everything PVL publishes.",
+    langs: ["EN"], status: "soon", icon: "brand", bg: "sun" }
 ];
 
+const BG = { main:'var(--g-main)', deep:'var(--g-deep)', air:'var(--g-air)', sun:'var(--g-sun)' };
 const ICONS = {
   teach:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
   game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/>',
   network:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',
   box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
-  brand:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21c-1.5 0-2-1-2-2s1-2 2-2h1.5a2.5 2.5 0 000-5"/>'
+  brand:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21c-1.5 0-2-1-2-2s1-2 2-2h1.5a2.5 2.5 0 000-5"/>',
+  lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 14h9"/>',
+  ship:'<path d="M3 17l2 4h14l2-4H3z"/><path d="M5 17V12h14v5M8 12V8h3v4M13 12V6h3v6"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
+  grid:'<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/>'
 };
 const SVG = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const I = {
@@ -229,37 +258,41 @@ const I = {
 };
 const btnSvg = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+p+'</svg>';
 
-const grid = document.getElementById('grid'), chips = document.getElementById('chips'), q = document.getElementById('q'), empty = document.getElementById('empty');
+const out = document.getElementById('out'), chips = document.getElementById('chips'), q = document.getElementById('q'), empty = document.getElementById('empty');
 let filter = 'All';
-
-const urlFor = (p) => new URL(p.folder + '/', location.href).href;
+const urlFor = (p) => { try { return new URL(p.folder + '/', location.href).href; } catch { return p.folder + '/'; } };
 
 function card(p){
   const live = p.status === 'live';
   const thumb = p.thumb
     ? '<img src="'+p.thumb+'" alt="" loading="lazy">'
-    : '<div class="ic">'+SVG(ICONS[p.icon]||ICONS.box)+'</div>';
+    : '<span class="code">'+SVG(ICONS[p.icon]||ICONS.box)+'</span>';
   const actions = live
-    ? '<a class="btn btn-primary" href="'+p.folder+'/">Open '+btnSvg(I.open)+'</a>'+
+    ? '<div class="actions"><a class="btn btn-primary" href="'+p.folder+'/">Open '+btnSvg(I.open)+'</a>'+
       '<a class="btn btn-line" href="'+p.folder+'/?pdf" target="_blank" rel="noopener">'+btnSvg(I.pdf)+' PDF</a>'+
-      '<button class="btn btn-line" data-copy="'+urlFor(p)+'">'+btnSvg(I.link)+' Copy link</button>'
-    : '<button class="btn btn-line" disabled>Coming soon</button>';
-  return '<article class="card">'+
-    '<div class="thumb" style="'+(p.color?'background:'+p.color:'')+'">'+thumb+
-      '<span class="status '+(live?'live':'soon')+'">'+(live?'Live':'Coming soon')+'</span>'+
-      '<span class="langs">'+p.langs.map(l=>'<span>'+l+'</span>').join('')+'</span></div>'+
+      '<button class="btn btn-line" data-copy="'+urlFor(p)+'">'+btnSvg(I.link)+' Copy link</button></div>'
+    : '<span class="soon-note">Not available yet</span>';
+  return '<article class="card '+(live?'live':'soon')+'"'+(live?'':' aria-disabled="true"')+'>'+
+    '<div class="thumb'+(p.thumb?' has-img':'')+'" style="background:'+(BG[p.bg]||'var(--g-deep)')+'">'+thumb+
+      '<span class="status '+(live?'live':'soon')+'">'+(live?'Available':'Coming soon')+'</span>'+
+      '<span class="langs">'+p.langs.join(' · ')+'</span></div>'+
     '<div class="body"><span class="aud">'+p.audience+'</span><h3>'+p.title+'</h3><p>'+p.description+'</p>'+
-      (p.updated?'<span class="meta">Updated '+p.updated+'</span>':'')+
-      '<div class="actions">'+actions+'</div></div></article>';
+      (p.updated?'<span class="meta">Updated '+p.updated+'</span>':'')+actions+'</div></article>';
+}
+
+function section(eyebrow, title, list){
+  if(!list.length) return '';
+  return '<div class="section-h"><span class="eyebrow">'+eyebrow+'</span><h2>'+title+'</h2></div>'+
+         '<div class="grid">'+list.map(card).join('')+'</div>';
 }
 
 function render(){
   const term = q.value.trim().toLowerCase();
   const list = PRESENTATIONS
     .filter(p => filter === 'All' || p.audience === filter)
-    .filter(p => !term || (p.title+' '+p.description+' '+p.audience).toLowerCase().includes(term))
-    .sort((a,b) => (a.status==='live'?0:1) - (b.status==='live'?0:1));
-  grid.innerHTML = list.map(card).join('');
+    .filter(p => !term || (p.title+' '+p.description+' '+p.audience).toLowerCase().includes(term));
+  const live = list.filter(p => p.status === 'live'), soon = list.filter(p => p.status !== 'live');
+  out.innerHTML = section('Available', 'Ready to present', live) + section('Coming soon', 'In preparation', soon);
   empty.style.display = list.length ? 'none' : 'block';
 }
 
@@ -274,7 +307,7 @@ chips.addEventListener('click', e => {
 q.addEventListener('input', render);
 
 const toast = document.getElementById('toast');
-grid.addEventListener('click', async e => {
+out.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if(!b) return;
   try { await navigator.clipboard.writeText(b.dataset.copy); }
   catch { const t=document.createElement('textarea'); t.value=b.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }

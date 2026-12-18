@@ -1,33 +1,27 @@
 # PVL Presentations
 
 Panel de presentaciones de Port Virtual Lab (Escola Europea – Intermodal Transport).
+Diseño según la **PVL Style Guide v1.1** (noviembre 2026): Sora + Inter, paleta y degradados de pvl.one, radios 12/20/28, lockup "PVL · By Escola Europea".
 
 ## Estructura
 
 ```
 index.html                  ← panel con todas las presentaciones
-assets/                     ← logos PVL y Escola Europea, miniaturas
-commercial/index.html       ← Commercial presentation 2026
-training-of-trainers/       ← (próximamente)
-...
+assets/                     ← logos (pvl-one.svg, pvl-one-white.svg, Escola Europea) y miniaturas
+commercial/index.html       ← Commercial presentation 2027 (publicada)
 ```
 
-Cada presentación vive en su propia carpeta con su `index.html`, así cada una tiene su enlace fijo:
-`https://<dominio>/commercial/`
+Todas las demás presentaciones aparecen en el panel en opaco con la etiqueta "Coming soon".
 
-## Añadir o publicar una presentación
+Importante: los archivos tienen que estar **dentro** de `assets/` y `commercial/`. Si se suben a la raíz del repositorio, los logos salen rotos y el botón "Open" da error 404.
 
-1. Crea la carpeta (p. ej. `training-of-trainers/`) y pon dentro su `index.html`.
+## Publicar una presentación nueva
+
+1. Crea su carpeta (p. ej. `training-of-trainers/`) y pon dentro su `index.html`.
 2. En `index.html` del panel, busca la lista `PRESENTATIONS` y cambia su `status` de `"soon"` a `"live"`.
 3. Opcional: añade una miniatura de 800×450 en `assets/` y ponla en `thumb`.
 
-## Enlaces útiles de cada presentación
+## Enlaces de cada presentación
 
 - Abrir: `/commercial/`
 - Abrir y lanzar directamente la descarga en PDF: `/commercial/?pdf`
-
-## Publicar en GitHub Pages
-
-1. Sube el contenido de esta carpeta a un repositorio (p. ej. `pvl-presentations`).
-2. Settings → Pages → Source: rama `main`, carpeta `/ (root)`.
-3. Para usar dominio propio (p. ej. `presentations.pvl.one`), indícalo en Settings → Pages → Custom domain y crea el registro CNAME en el DNS.
