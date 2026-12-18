@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVL Presentations · Port Virtual Lab</title>
+<meta name="description" content="Official Port Virtual Lab presentations by Escola Europea – Intermodal Transport.">
+<link rel="icon" href="assets/pvl-logo.webp">
+<style>
+/* PVL brand tokens — same as the presentations */
+:root{
+  --navy:#0b2d63; --blue:#164194; --cyan:#009fe3; --amber:#f9b233; --coral:#e84e1b;
+  --bg:#f5f8fb; --line:#dfe7ef; --muted:#65758a; --ink:#10233d; --white:#fff;
+  --r:22px; --shadow:0 18px 50px -18px rgba(11,45,99,.35); --shadow-s:0 6px 20px -8px rgba(11,45,99,.25);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+/* No Google Fonts (GDPR): Inter if installed, system font otherwise.
+   To self-host Inter, add the .woff2 files in assets/fonts and an @font-face here. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+/* header */
+.hero{position:relative;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 55%,#1d5fb8 100%);color:#fff;overflow:hidden;padding-bottom:110px}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(0,159,227,.35),transparent 45%),radial-gradient(circle at 10% 110%,rgba(249,178,51,.18),transparent 40%);pointer-events:none}
+.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand .pvl{height:38px;width:auto;filter:brightness(0) invert(1)}
+.brand .sep{width:1px;height:30px;background:rgba(255,255,255,.35)}
+.brand .esc{height:46px;width:auto;background:#fff;border-radius:10px;padding:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;line-height:1;padding:12px 18px;border-radius:999px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 10px 24px -10px var(--coral)}
+.btn-line{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.btn-line:hover{border-color:var(--blue)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+.intro{position:relative;z-index:2;padding:60px 0 0;max-width:780px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{font-size:18px;color:rgba(255,255,255,.82);max-width:620px}
+
+/* toolbar */
+main{position:relative;z-index:3;margin-top:-64px;padding-bottom:80px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow-s);margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:10px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{flex:1 1 220px;max-width:320px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg)}
+.search svg{width:16px;height:16px;color:var(--muted)}
+.search input{border:0;background:transparent;font-family:inherit;font-weight:500;font-size:14px;line-height:1;padding:11px 0;width:100%;outline:none;color:var(--ink)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s);transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--navy);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .thumb img{transform:scale(1.04)}
+.thumb .ic{width:64px;height:64px;color:rgba(255,255,255,.9)}
+.thumb .ic svg{width:100%;height:100%}
+.status{position:absolute;top:14px;left:14px;font-family:inherit;font-weight:700;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.status.live{background:#e6f7ee;color:#0f7a43}
+.status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#18a058;margin-right:6px;vertical-align:1px}
+.status.soon{background:rgba(255,255,255,.92);color:var(--navy)}
+.langs{position:absolute;top:14px;right:14px;display:flex;gap:4px}
+.langs span{font-family:inherit;font-weight:700;font-size:11px;line-height:1;background:rgba(11,45,99,.75);color:#fff;padding:6px 8px;border-radius:6px}
+.body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;flex:1}
+.aud{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.card h3{font-size:21px;line-height:1.2;letter-spacing:-.01em;color:var(--navy)}
+.card p{font-size:15px;color:var(--muted)}
+.meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.card .btn{padding:11px 15px;font-size:13px}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;transition:.3s var(--ease);pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);background:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue);font-weight:600;text-decoration:none}
+
+@media (max-width:640px){
+  .bar{flex-wrap:wrap}.links .lbl{display:none}
+  .grid{grid-template-columns:1fr}
+  .search{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./" aria-label="PVL Presentations">
+        <img class="pvl" src="assets/pvl-logo.webp" alt="Port Virtual Lab">
+        <i class="sep"></i>
+        <img class="esc" src="assets/escola-europea-logo.webp" alt="Escola Europea – Intermodal Transport">
+      </a>
+      <nav class="links">
+        <a class="btn btn-ghost" href="https://www.pvl.one" target="_blank" rel="noopener">pvl.one ↗</a>
+        <a class="btn btn-ghost" href="https://playforwarding.clickandcargo.com/ClickAndCargo/app/index.xhtml" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><span class="lbl">Click &amp; Cargo ↗</span>
+        </a>
+      </nav>
+    </div>
+    <div class="intro">
+      <span class="eyebrow">Presentation hub</span>
+      <h1>Port Virtual Lab <em>presentations.</em></h1>
+      <p>One link, always the latest version. Open, present, share or download each PVL presentation as PDF.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="chips" id="chips"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search presentations…" aria-label="Search presentations">
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No presentations match your search.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Escola Europea – Intermodal Transport · Port Virtual Lab</span>
+    <span><a href="mailto:info@escolaeuropea.eu">info@escolaeuropea.eu</a> · <a href="https://www.pvl.one" target="_blank" rel="noopener">www.pvl.one</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+/* =====================================================================
+   PRESENTATIONS — edit this list to add or update presentations.
+   Each presentation lives in its own folder: /<folder>/index.html
+   status: "live" (published) or "soon" (shown as coming soon)
+   audience: used by the filter chips
+   ===================================================================== */
+const PRESENTATIONS = [
+  {
+    folder: "commercial",
+    title: "Commercial presentation 2026",
+    audience: "Institutions & partners",
+    description: "What PVL is, how it works, training packages and the interactive proposal builder.",
+    langs: ["EN"],
+    status: "live",
+    updated: "Dec 2026",
+    thumb: "assets/thumb-commercial.webp"
+  },
+  {
+    folder: "training-of-trainers",
+    title: "Training of Trainers 2027",
+    audience: "Educators",
+    description: "Programme, upcoming editions and how teachers get certified to run PVL with their students.",
+    langs: ["EN", "ES"],
+    status: "soon",
+    icon: "teach",
+    color: "linear-gradient(140deg,#009fe3,#164194)"
+  },
+  {
+    folder: "port-virtual-game",
+    title: "Port Virtual Game",
+    audience: "Schools & VET centres",
+    description: "The game-based entry to PVL: format, missions and how a pilot session runs.",
+    langs: ["ES", "CA"],
+    status: "soon",
+    icon: "game",
+    color: "linear-gradient(140deg,#f9b233,#e84e1b)"
+  },
+  {
+    folder: "chiron",
+    title: "CHIRON educators network",
+    audience: "Educators",
+    description: "The community of PVL teachers: Knowledge Hub, shared tools and how to join.",
+    langs: ["EN"],
+    status: "soon",
+    icon: "network",
+    color: "linear-gradient(140deg,#0b2d63,#009fe3)"
+  },
+  {
+    folder: "click-and-cargo",
+    title: "Click & Cargo ERP walkthrough",
+    audience: "Students & trainers",
+    description: "Step-by-step tour of the freight forwarder ERP used inside the PVL simulation.",
+    langs: ["EN", "ES"],
+    status: "soon",
+    icon: "box",
+    color: "linear-gradient(140deg,#164194,#0b2d63)"
+  },
+  {
+    folder: "brand-guidelines",
+    title: "PVL brand guidelines",
+    audience: "Internal",
+    description: "Logos, colours, typography and how to use the PVL and Escola Europea brands together.",
+    langs: ["EN"],
+    status: "soon",
+    icon: "brand",
+    color: "linear-gradient(140deg,#e84e1b,#a8330c)"
+  }
+];
+
+const ICONS = {
+  teach:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+  game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/>',
+  network:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',
+  box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
+  brand:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21c-1.5 0-2-1-2-2s1-2 2-2h1.5a2.5 2.5 0 000-5"/>'
+};
+const SVG = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const I = {
+  open:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  pdf:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'
+};
+const btnSvg = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+p+'</svg>';
+
+const grid = document.getElementById('grid'), chips = document.getElementById('chips'), q = document.getElementById('q'), empty = document.getElementById('empty');
+let filter = 'All';
+
+const urlFor = (p) => new URL(p.folder + '/', location.href).href;
+
+function card(p){
+  const live = p.status === 'live';
+  const thumb = p.thumb
+    ? '<img src="'+p.thumb+'" alt="" loading="lazy">'
+    : '<div class="ic">'+SVG(ICONS[p.icon]||ICONS.box)+'</div>';
+  const actions = live
+    ? '<a class="btn btn-primary" href="'+p.folder+'/">Open '+btnSvg(I.open)+'</a>'+
+      '<a class="btn btn-line" href="'+p.folder+'/?pdf" target="_blank" rel="noopener">'+btnSvg(I.pdf)+' PDF</a>'+
+      '<button class="btn btn-line" data-copy="'+urlFor(p)+'">'+btnSvg(I.link)+' Copy link</button>'
+    : '<button class="btn btn-line" disabled>Coming soon</button>';
+  return '<article class="card">'+
+    '<div class="thumb" style="'+(p.color?'background:'+p.color:'')+'">'+thumb+
+      '<span class="status '+(live?'live':'soon')+'">'+(live?'Live':'Coming soon')+'</span>'+
+      '<span class="langs">'+p.langs.map(l=>'<span>'+l+'</span>').join('')+'</span></div>'+
+    '<div class="body"><span class="aud">'+p.audience+'</span><h3>'+p.title+'</h3><p>'+p.description+'</p>'+
+      (p.updated?'<span class="meta">Updated '+p.updated+'</span>':'')+
+      '<div class="actions">'+actions+'</div></div></article>';
+}
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  const list = PRESENTATIONS
+    .filter(p => filter === 'All' || p.audience === filter)
+    .filter(p => !term || (p.title+' '+p.description+' '+p.audience).toLowerCase().includes(term))
+    .sort((a,b) => (a.status==='live'?0:1) - (b.status==='live'?0:1));
+  grid.innerHTML = list.map(card).join('');
+  empty.style.display = list.length ? 'none' : 'block';
+}
+
+const audiences = ['All', ...new Set(PRESENTATIONS.map(p => p.audience))];
+chips.innerHTML = audiences.map(a => '<button class="chip'+(a===filter?' on':'')+'" data-a="'+a+'">'+a+'</button>').join('');
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  filter = b.dataset.a;
+  chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  render();
+});
+q.addEventListener('input', render);
+
+const toast = document.getElementById('toast');
+grid.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if(!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); }
+  catch { const t=document.createElement('textarea'); t.value=b.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600);
+});
+
+render();
+</script>
+</body>
+</html>
