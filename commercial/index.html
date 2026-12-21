@@ -661,6 +661,13 @@ h1,h2{letter-spacing:-.03em}
 .lb .x{border-radius:12px}
 .lb .alt a{color:var(--cyan-light)}
 @media screen and (max-width:1000px){.topbar .brand .sep2,.topbar .brand .ed{display:none}}
+.tr b a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--coral)}
+.tr b a:hover{color:var(--coral)}
+.tot-src{margin:10px 2px 0;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tot-src a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.tot-src a:hover{color:var(--coral)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#2bb673;animation:livep 2s infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(43,182,115,.6)}70%{box-shadow:0 0 0 7px rgba(43,182,115,0)}100%{box-shadow:0 0 0 0 rgba(43,182,115,0)}}
 </style>
 </head>
 <body>
@@ -1039,6 +1046,7 @@ h1,h2{letter-spacing:-.03em}
           <div class="tr"><b>8–11 February</b><span>ES · Spanish</span><span>15:30–19:30 CET</span></div>
           <div class="tr"><b>15–18 March</b><span>EN · English</span><span>15:30–19:30 CET</span></div>
         </div>
+        <p class="tot-src" id="tot-src">Saved dates</p>
         <div class="tot-f"><span><b>Online</b>format</span><span><b>16 h</b>in 4 sessions</span><span><b>CET</b>Spanish mainland time</span></div>
         <p class="tot-n">A morning edition is also planned, subject to a minimum number of participants.</p>
       </div>
@@ -1259,5 +1267,66 @@ $$('.doc').forEach(d=>d.addEventListener('click',()=>openLb('<img src="'+$('img'
 })();
 </script>
 <script>/* ?pdf in the URL: open the print/PDF dialog on load (used by the hub PDF button) */if(/[?&]pdf\b/.test(location.search))addEventListener("load",function(){setTimeout(function(){var b=document.getElementById("pdf");if(b)b.click();},800)});</script>
+<script>
+/* ToT 2027: live dates from the Clientify landing (courses.escolaeuropea.eu/2027-pvl-tot).
+   Update the dates on the landing page only; this table updates itself and hides past editions.
+   If the landing can't be reached, the dates written in the HTML stay as a fallback. */
+(() => {
+  const SRC  = 'https://courses.escolaeuropea.eu/2027-pvl-tot';
+  const SHOW = 3; // number of upcoming editions shown on the slide
+  const UTM  = 'utm_source=pvl-deck&utm_medium=presentation&utm_campaign=tot-2027';
+  const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const CODE = {English:'EN', Spanish:'ES', Italian:'IT', French:'FR', Portuguese:'PT'};
+
+  const withUtm = u => { try { const x = new URL(u, SRC); UTM.split('&').forEach(p => { const [k,v] = p.split('='); x.searchParams.set(k, v); }); return x.href; } catch (e) { return u; } };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  const parseDates = txt => {
+    const m = txt.match(/(\d{1,2})(?:\s+([A-Za-z]+))?\s*[–-]\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (!m) return null;
+    const [, d1, m1, d2, m2, y] = m;
+    const mi = MONTHS.indexOf(m2.toLowerCase());
+    if (mi < 0) return null;
+    return { label: m1 ? `${d1} ${m1}–${d2} ${m2}` : `${d1}–${d2} ${m2}`, end: new Date(+y, mi, +d2, 23, 59) };
+  };
+
+  const parse = html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return [...doc.querySelectorAll('div.card')].map(card => {
+      const t = card.textContent;
+      const dates = parseDates(t.replace(/\s+/g, ' '));
+      const lang  = (t.match(/(English|Spanish|Italian|French|Portuguese)\s+edition/i) || [])[1];
+      if (!dates || !lang) return null;
+      const time = (t.match(/Time:\s*([0-9:]+\s*[–-]\s*[0-9:]+(?:\s*CES?T)?)/i) || [])[1] || '';
+      const reg  = card.querySelector('a.btn') || card.querySelector('a');
+      const L = lang[0].toUpperCase() + lang.slice(1).toLowerCase();
+      return { ...dates, lang: L, time: time.trim(), href: reg ? reg.getAttribute('href') : SRC };
+    }).filter(Boolean);
+  };
+
+  const render = (box, eds) => {
+    const upcoming = eds.filter(e => e.end >= new Date());
+    const next = upcoming.slice(0, SHOW);
+    if (!next.length) return false;
+    box.querySelectorAll('.tr:not(.th)').forEach(r => r.remove());
+    box.insertAdjacentHTML('beforeend', next.map(e =>
+      `<div class="tr"><b><a href="${esc(withUtm(e.href))}" target="_blank" rel="noopener">${esc(e.label)}</a></b>` +
+      `<span>${CODE[e.lang] || ''} · ${esc(e.lang)}</span><span>${esc(e.time)}</span></div>`).join(''));
+    const note = document.getElementById('tot-src');
+    if (note) note.innerHTML = `<span class="live-dot"></span>Live from the registration page · ` +
+      `<a href="${esc(withUtm(SRC))}" target="_blank" rel="noopener">See all ${upcoming.length} upcoming editions &amp; register ↗</a>`;
+    return true;
+  };
+
+  const box = document.querySelector('#educators .tot-t');
+  if (!box) return;
+  const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
+  fetch(SRC, { signal: ctrl.signal, credentials: 'omit' })
+    .then(r => r.ok ? r.text() : Promise.reject(r.status))
+    .then(html => { if (!render(box, parse(html))) throw 'no editions'; })
+    .catch(() => { const n = document.getElementById('tot-src'); if (n) n.innerHTML =
+      `Saved dates · <a href="${esc(withUtm(SRC))}" target="_blank" rel="noopener">Check the latest editions &amp; register ↗</a>`; });
+})();
+</script>
 </body>
 </html>
